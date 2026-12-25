@@ -8,7 +8,7 @@ Resurs
 Для нижней панели нужен обновлённый [BuyerPlugin.jar](https://github.com/brawlstarsrui999-tech/BaerPlugin/blob/cutegpt/BuyerPlugin.jar). При остановленном сервере замените прежний JAR, сохранив папку данных и Vault. Установите ZIP целиком вместо предыдущего ресурспака. Для автоматической загрузки обновите прямую ссылку и параметр в server.properties.
 
 ```properties
-resource-pack-sha1=b3cb6ebfcfe46d39a167f53735bd6ace928896db
+resource-pack-sha1=88f3a6cac943764ad34d7630a66115f0b1e91861
 ```
 
 Проверка через /buyer — выбранный раздел отмечен золотом, доступные стрелки бирюзовые. Для пересборки иконок выполните из корня репозитория `python3 art/buyer.py` с Pillow и DejaVu Sans Bold. Скрипт заменяет только assets/buyerplugin и описание в pack.mcmeta, выводит новый SHA-1.
@@ -16,3 +16,7 @@ resource-pack-sha1=b3cb6ebfcfe46d39a167f53735bd6ace928896db
 ## DonateShop
 
 [Обновлённый DonateShop.jar](https://github.com/brawlstarsrui999-tech/DonateShop/blob/cutegpt/DonateShop.jar) использует 26 [иконок 32×32](DonateShop-preview.png). Для проверки откройте `/donshop`, выберите привилегию, срок или предмет. Модели семи товаров применяются также в инвентаре игрока по метке TwixRPGItems. Сборка через `python3 art/donate.py` требует Pillow и DejaVu Sans Bold. Она обновляет только модели и текстуры магазина в пространстве имён donateshop.
+
+## Пожиратель душ
+
+[Плагин SoulEater](https://github.com/brawlstarsrui999-tech/Bosses/tree/cutegpt) использует только `assets/souleater/`. Для пересборки запустите `python3 art/souleater.py` с Pillow. Скрипт заменяет файлы босса и проверяет содержимое остальных записей. Обновите [SHA-1](TwixRPG-Full.zip.sha1) после пересборки.

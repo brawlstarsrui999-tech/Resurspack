@@ -8,7 +8,7 @@ Resurs
 Для нижней панели нужен обновлённый [BuyerPlugin.jar](https://github.com/brawlstarsrui999-tech/BaerPlugin/blob/cutegpt/BuyerPlugin.jar). При остановленном сервере замените прежний JAR, сохранив папку данных и Vault. Установите ZIP целиком вместо предыдущего ресурспака. Для автоматической загрузки обновите прямую ссылку и параметр в server.properties.
 
 ```properties
-resource-pack-sha1=7ce35d8c088393def2f4ad3f43ff1f86aaf36d00
+resource-pack-sha1=819b7309b79a9639840521db1722493f6cd73022
 ```
 
 Проверка через /buyer — выбранный раздел отмечен золотом, доступные стрелки бирюзовые. Для пересборки иконок выполните из корня репозитория `python3 art/buyer.py` с Pillow и DejaVu Sans Bold. Скрипт заменяет только assets/buyerplugin и описание в pack.mcmeta, выводит новый SHA-1.
@@ -24,3 +24,7 @@ resource-pack-sha1=7ce35d8c088393def2f4ad3f43ff1f86aaf36d00
 ## Страж Эклипса
 
 [Отдельный плагин Eclipse](https://github.com/brawlstarsrui999-tech/Bosses/tree/cutegpt/eclipse) использует 10 моделей и атлас 128×128 в `assets/twixeclipse/`. Пересборка через `python3 art/eclipse.py` с Pillow. Генератор проверяет остальные файлы и пересчитывает SHA-1 архива.
+
+## Махорага
+
+[Плагин и команды](https://github.com/brawlstarsrui999-tech/Bosses/tree/cutegpt/mahoraga). В assets/twixmaho находятся 28 частей, теневые варианты, две модели ритуала и шесть звуков. Для пересборки нужны Python, Pillow, NumPy и FFmpeg с libvorbis. Запустите `python3 art/mahoraga.py` и обновите SHA-1 в server.properties.

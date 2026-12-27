@@ -3,12 +3,12 @@ Resurs
 
 ## TwixRPG-Full для Minecraft Java 1.21.11
 
-[Общий ZIP](TwixRPG-Full.zip) содержит RPGPlugin, DonateShop и навигацию Байера. Обновите [RPGPlugin.jar](https://github.com/brawlstarsrui999-tech/RPGPlugin/blob/cutegpt/RPGPlugin.jar) для 30 новых иконок меню. Для синхронизации моделей из соседнего репозитория RPGPlugin выполните `python3 art/update_rpg.py`. [Пример иконок](Buyer-preview.png).
+[Общий ZIP](TwixRPG-Full.zip) содержит RPGPlugin, DonateShop, навигацию Байера, ресурсы боссов и меню Clan. Обновите [RPGPlugin.jar](https://github.com/brawlstarsrui999-tech/RPGPlugin/blob/cutegpt/RPGPlugin.jar) для 30 новых иконок меню. Для синхронизации моделей из соседнего репозитория RPGPlugin выполните `python3 art/update_rpg.py`. [Пример иконок](Buyer-preview.png).
 
 Для нижней панели нужен обновлённый [BuyerPlugin.jar](https://github.com/brawlstarsrui999-tech/BaerPlugin/blob/cutegpt/BuyerPlugin.jar). При остановленном сервере замените прежний JAR, сохранив папку данных и Vault. Установите ZIP целиком вместо предыдущего ресурспака. Для автоматической загрузки обновите прямую ссылку и параметр в server.properties.
 
 ```properties
-resource-pack-sha1=a476d5f442c7cfd4464036a2dff7817e4ae6f841
+resource-pack-sha1=fa6149f69f506c868a4771dbb109475c4f1ce92f
 ```
 
 Проверка через /buyer — выбранный раздел отмечен золотом, доступные стрелки бирюзовые. Для пересборки иконок выполните из корня репозитория `python3 art/buyer.py` с Pillow и DejaVu Sans Bold. Скрипт заменяет только assets/buyerplugin и описание в pack.mcmeta, выводит новый SHA-1.
@@ -32,3 +32,18 @@ resource-pack-sha1=a476d5f442c7cfd4464036a2dff7817e4ae6f841
 ## Глубинный Ужас
 
 [DeepHorror для Paper 1.21.11](https://github.com/brawlstarsrui999-tech/Bosses/tree/cutegpt/deep) использует отдельный каталог `assets/twixdeep/` с атласом 256×256, 12 моделями и тремя пространственными звуками. Ресурсы остальных плагинов сохранены. Генератор и тест совместимости находятся в каталоге deep репозитория Bosses.
+
+## ClanPlugin 1.2.0
+
+![16 иконок клана](Clan-preview.png)
+
+[Версия плагина с поддержкой иконок](https://github.com/brawlstarsrui999-tech/ClanPlugin/tree/codex/clan-menu-1.2). Выберите один архив под версию клиента.
+
+| Minecraft Java | Ресурспак | SHA-1 |
+| --- | --- | --- |
+| 1.21.11 | [Общий TwixRPG-Full.zip](TwixRPG-Full.zip) с моделями `clan:*` | [Контрольная сумма](TwixRPG-Full.zip.sha1) |
+| 1.21.1 | [Только Clan](Clan-1.21.1.zip), формат 34, CustomModelData 78101–78116 | [Контрольная сумма](Clan-1.21.1.zip.sha1) |
+
+В 1.21.1 пак переопределяет модели 16 базовых предметов. Если другой пак меняет те же файлы, объедините их правила overrides. В 1.21.11 все новые файлы лежат внутри `assets/clan/`.
+
+Сохраните исходные PNG 16×16 в [clan](clan). Для пересборки выполните `python3 art/clan.py ../ClanPlugin` из корня Resurspack. Скрипт берёт имена и номера из ClanIcon.java, проверяет совпадение с PNG, обновляет оба ZIP, проверяет сохранность остальных файлов и пересчитывает SHA-1. Для server.properties берите первое поле из соответствующего файла .sha1.
